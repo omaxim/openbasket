@@ -297,7 +297,9 @@ tfoot td .why { display: block; font-weight: 400; color: var(--ink-2); }
 .cov .lic { max-width: 22ch; }
 .cov details summary { cursor: pointer; color: var(--wine); white-space: nowrap; }
 .cov details[open] summary { margin-bottom: .3rem; }
-.cov details p { margin: 0 0 .3rem; color: var(--ink-2); max-width: 46ch; white-space: normal; overflow-wrap: anywhere; }
+.cov td.col-credit { text-align: right; }
+.cov details[open] { text-align: left; }
+.cov details p { margin: 0 0 .5rem; color: var(--ink-2); max-width: 52ch; white-space: normal; overflow-wrap: anywhere; }
 .table-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; margin: 1rem 0 0; color: var(--muted); font-size: var(--s1); }
 .table-foot p { margin: 0; overflow-wrap: anywhere; }
 .state { padding: 1rem 0; }

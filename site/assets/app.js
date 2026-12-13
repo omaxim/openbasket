@@ -272,8 +272,8 @@
         h("td", { class: "num" }, fmtInt(src.n_funds)),
         h("td", { class: "dim col-dates" }, fmtRange(src.as_of_min, src.as_of_max)),
         h("td", { class: "dim lic" }, licence(src.licence)),
-        h("td", { class: "dim" }, src.credit
-          ? h("details", {}, h("summary", {}, "Credit"), h("p", {}, linkify(src.credit)), h("p", { class: "lic-inline" }, "Licence: ", licence(src.licence)))
+        h("td", { class: "dim col-credit" }, src.credit
+          ? h("details", {}, h("summary", {}, "Credit"), h("p", {}, linkify(src.credit)))
           : null));
     });
     return h("div", {},
@@ -283,7 +283,7 @@
           h("thead", {}, h("tr", {},
             h("th", { scope: "col" }, "Source"), h("th", { scope: "col", class: "num" }, "Funds"),
             h("th", { scope: "col", class: "col-dates" }, "Holdings as of"), h("th", { scope: "col", class: "lic" }, "Licence"),
-            h("th", { scope: "col" }, h("span", { class: "sr-only" }, "Credit the source asks for")))),
+            h("th", { scope: "col", class: "col-credit" }, h("span", { class: "sr-only" }, "Credit the source asks for")))),
           h("tbody", {}, rows))),
       h("p", { class: "table-foot" },
         h("span", {}, `${fmtInt(m.n_funds)} funds in all, built ${fmtDate(m.built_at)}. A fund counts once for each source its rows come from; OpenFIGI supplies names, security types and ticker matches, not holdings.`)));

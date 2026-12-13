@@ -364,3 +364,4 @@ details.holdings-block > summary:focus-visible { outline: 2px solid var(--wine);
   td.name { min-width: 0; }
   .code pre { padding-right: 1rem; padding-top: 2.6rem; }
 }
+.by .lr-mark { color: var(--ink); }

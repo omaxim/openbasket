@@ -11,7 +11,11 @@
 .lr-mark { position: relative; white-space: nowrap; overflow: visible; -webkit-tap-highlight-color: transparent; }
 .lr-mark b { font-weight: 600; }
 .lr-mark .lr-i { position: relative; }
-.lr-mark .lr-dot { position: absolute; left: 50%; bottom: .877em; width: .236em; height: .236em; margin-left: -.118em; transform-origin: 50% 100%; pointer-events: none; }
+/* the dot hangs from a zero-size box sitting exactly on the baseline (an empty inline-block's
+   bottom is the baseline in every font), so only the stem height of the font in use matters;
+   that is measured from the real glyph in JS (--lr-xh, --lr-iw) */
+.lr-mark .lr-base { display: inline-block; position: relative; width: 0; height: 0; vertical-align: baseline; }
+.lr-mark .lr-dot { position: absolute; left: calc(var(--lr-iw, .27em) * -.5); bottom: calc(var(--lr-xh, .53em) + .09em); width: .236em; height: .236em; margin-left: -.118em; transform-origin: 50% 100%; pointer-events: none; }
 .lr-mark .lr-core { position: absolute; inset: 0; border-radius: 50%; background: var(--leith-wine, #9c3848); }
 .lr-mark .lr-dot::before, .lr-mark .lr-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--leith-wine, #9c3848); opacity: 0; }
 .lr-mark .lr-dot i { position: absolute; left: 50%; top: 50%; width: .3em; height: .085em; margin: -.0425em 0 0 -.15em; border-radius: .05em; background: var(--leith-wine, #9c3848); opacity: 0; transform: rotate(var(--a)); }
@@ -51,11 +55,30 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const ORDER = ["pulse", "jump", "split", "ping"], MS = { ping: 1400, pulse: 800, jump: 600, split: 1500 };
 
+  // Stem height and width of the dotless i in whatever font the host page uses, so the dot sits
+  // the same distance above the stem everywhere (system fonts, Plex, fallbacks before load).
+  const cv = document.createElement("canvas").getContext("2d");
+  function fit(el) {
+    const i = el.querySelector(".lr-i");
+    if (!i || !cv) return;
+    const cs = getComputedStyle(i), px = parseFloat(cs.fontSize) || 16;
+    cv.font = `${cs.fontStyle} ${cs.fontWeight} ${px}px ${cs.fontFamily}`;
+    const m = cv.measureText("ı");
+    if (!m.actualBoundingBoxAscent) return;
+    el.style.setProperty("--lr-xh", (m.actualBoundingBoxAscent / px).toFixed(4) + "em");
+    el.style.setProperty("--lr-iw", (m.width / px).toFixed(4) + "em");
+  }
+  const refit = () => document.querySelectorAll(".lr-mark").forEach(fit);
+  document.fonts && document.fonts.ready.then(refit);
+  document.fonts && document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", refit);
+  addEventListener("resize", refit);
+
   function mark(el) {
     if (el.classList.contains("lr-mark")) return;
     el.classList.add("lr-mark");
     el.setAttribute("aria-label", "Leith Research");
-    el.innerHTML = '<b>Le<span class="lr-i">ı<span class="lr-dot" aria-hidden="true"><span class="lr-core"></span></span></span>th</b> Research';
+    el.innerHTML = '<b>Le<span class="lr-i">ı<span class="lr-base"><span class="lr-dot" aria-hidden="true"><span class="lr-core"></span></span></span></span>th</b> Research';
+    fit(el);
     const dot = el.querySelector(".lr-dot");
     for (let k = 0; k < 7; k++) { const d = document.createElement("i"); d.style.setProperty("--a", (k * 51.4 + 10).toFixed(1) + "deg"); dot.append(d); }
     let t = 0, next = 0, seen = false, every = 0;

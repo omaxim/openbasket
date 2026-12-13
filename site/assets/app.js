@@ -213,6 +213,14 @@
     if (m && m[1] && safeUrl(m[2])) return ext(m[2], m[1]);
     return linkify(text);
   }
+  /** A licence's name for a table cell: the text up to its first colon, semicolon, comma or bracket. */
+  function shortLicence(text) {
+    if (!text) return "–";
+    if (LICENCE_URL[text]) return licence(text);
+    const cut = String(text).split(/:|;|,\s|\s\(|\.\s(?=[A-Z])/)[0].trim();
+    if (cut === text) return licence(text);
+    return cut.length > 48 ? `${cut.slice(0, 46).trimEnd()}…` : cut;
+  }
   const titleCase = (id) => String(id).replace(/[_-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   const sourceLabel = (id) => SOURCE_LABEL[id] || (id ? titleCase(id) : "unknown");
   const sourceName = (id) => (state.sources[id] && state.sources[id].name) || sourceLabel(id);
@@ -271,9 +279,11 @@
         h("th", { scope: "row" }, safeUrl(src.url) ? ext(src.url, name) : name),
         h("td", { class: "num" }, fmtInt(src.n_funds)),
         h("td", { class: "dim col-dates" }, fmtRange(src.as_of_min, src.as_of_max)),
-        h("td", { class: "dim lic" }, licence(src.licence)),
-        h("td", { class: "dim col-credit" }, src.credit
-          ? h("details", {}, h("summary", {}, "Credit"), h("p", {}, linkify(src.credit)))
+        h("td", { class: "dim lic" }, shortLicence(src.licence)),
+        h("td", { class: "dim col-credit" }, src.credit || src.licence
+          ? h("details", {}, h("summary", {}, "Details"),
+            src.licence ? h("p", {}, h("b", {}, "Licence: "), licence(src.licence)) : null,
+            src.credit ? h("p", {}, h("b", {}, "Credit: "), linkify(src.credit)) : null)
           : null));
     });
     return h("div", {},

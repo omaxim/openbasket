@@ -65,7 +65,7 @@ def test_serves_landing_page_docs_and_api(server):
 
 def test_missing_file_gets_site_404_page_and_folders_are_not_listed(server):
     status, headers, body = _get(f"{server}/api/v1/funds/XX0000000000.json")
-    assert status == 404 and b"Nothing in this" in body and headers["Cache-Control"] == "no-store"
+    assert status == 404 and b"Page not found" in body and headers["Cache-Control"] == "no-store"
     status, _, body = _get(f"{server}/api/v1/funds/")
     assert status == 404 and b"IE00B5BMR087" not in body
 

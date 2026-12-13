@@ -22,36 +22,35 @@
     security_master: "Security master",
     openfigi: "OpenFIGI",
   };
-  /* Chart colours: the Leith Research tokens and the palette of its charts. */
+  /* Chart colours: a set of their own, led by a dark blue, so data never looks like a link. */
   const C = {
-    wine: "#9c3848", slate: "#5f7d8c", sand: "#c9a96e", moss: "#7a8c5c", stone: "#b8aea3",
-    other: "#e0d8cc", paper2: "#ede7de", muted: "#7d7873", line: "#d9d2c7",
+    data: "#2f5d7c", stone: "#b7bcc3", other: "#dfe2e6", paper2: "#f4f5f6", muted: "#5b616b", line: "#e2e4e8",
   };
-  /* Shares in a strip: wine for the largest entry, then wine fading into paper. Bars are all
-     wine; "others" are stone and Unresolved is a dashed paper bar. */
-  const SERIES = [C.wine, "#b0606d", "#c48b94", "#d6b2b5", "#e4cdcc", "#ecdcd9"];
-  /* Treemap blocks: bold categorical colours led by the Leith wine, dark enough for white labels.
+  /* Shares in a strip: the data blue for the largest entry, then fading towards paper. Bars are all
+     the data blue; "others" are stone and Unresolved is a dashed paper bar. */
+  const SERIES = [C.data, "#557c97", "#7d9cb1", "#a5bccb", "#c6d4de", "#dde6ec"];
+  /* Treemap blocks: categorical colours led by the data blue, dark enough for white labels.
      Unknown labels are stone; Unresolved is a pale grey of its own. */
-  const PALETTE = ["#9c3848", "#2e6b9e", "#d08a1e", "#3f8a4a", "#6d4a9c", "#1d8a87", "#c4572b", "#b8417a",
-    "#43599e", "#7f8f22", "#8a5a3c", "#3b8fbf"];
+  const PALETTE = ["#2f5d7c", "#b0702a", "#3f8264", "#6f5a9e", "#3a8fb5", "#a3527a", "#7a7f2e", "#5e6f8c",
+    "#2c7d79", "#8a5a3c", "#4b6fae", "#9a6b1f"];
   /* Fixed colours, so a sector, region, asset class or main country looks the same in every fund.
      Other labels (smaller countries, sources, routes) take a palette colour picked from the label itself. */
   const FIXED_COLOURS = {
     sector: {
-      "Information Technology": "#9c3848", Financials: "#2e6b9e", "Health Care": "#d08a1e",
-      "Consumer Discretionary": "#3f8a4a", "Communication Services": "#6d4a9c", Industrials: "#1d8a87",
-      "Consumer Staples": "#c4572b", Energy: "#b8417a", Utilities: "#43599e", "Real Estate": "#7f8f22",
-      Materials: "#8a5a3c", "Government Bonds": "#3b8fbf", "Corporate Bonds": "#5c6f82",
+      "Information Technology": "#2f5d7c", Financials: "#b0702a", "Health Care": "#3f8264",
+      "Consumer Discretionary": "#6f5a9e", "Communication Services": "#3a8fb5", Industrials: "#a3527a",
+      "Consumer Staples": "#7a7f2e", Energy: "#5e6f8c", Utilities: "#2c7d79", "Real Estate": "#8a5a3c",
+      Materials: "#4b6fae", "Government Bonds": "#9a6b1f", "Corporate Bonds": "#56606b",
     },
     region: {
-      "North America": "#9c3848", Europe: "#2e6b9e", "Asia-Pacific": "#d08a1e", "Latin America": "#3f8a4a",
-      "Middle East & Africa": "#6d4a9c", "Other regions": "#8a5a3c",
+      "North America": "#2f5d7c", Europe: "#b0702a", "Asia-Pacific": "#3f8264", "Latin America": "#6f5a9e",
+      "Middle East & Africa": "#a3527a", "Other regions": "#8a5a3c",
     },
     country: {
-      US: "#9c3848", GB: "#2e6b9e", JP: "#d08a1e", CN: "#3f8a4a", FR: "#43599e", DE: "#1d8a87", CH: "#c4572b",
-      CA: "#6d4a9c", IN: "#b8417a", TW: "#7f8f22", KR: "#8a5a3c", AU: "#3b8fbf", NL: "#5c6f82", IE: "#4f8f6a",
+      US: "#2f5d7c", GB: "#b0702a", JP: "#3f8264", CN: "#6f5a9e", FR: "#3a8fb5", DE: "#a3527a", CH: "#7a7f2e",
+      CA: "#5e6f8c", IN: "#2c7d79", TW: "#8a5a3c", KR: "#4b6fae", AU: "#9a6b1f", NL: "#56606b", IE: "#4f8f6a",
     },
-    asset: { Equity: "#9c3848", Bonds: "#2e6b9e", Cash: "#d08a1e", Derivatives: "#6d4a9c", Funds: "#1d8a87", "Other assets": "#8a5a3c" },
+    asset: { Equity: "#2f5d7c", Bonds: "#b0702a", Cash: "#3f8264", Derivatives: "#6f5a9e", Funds: "#2c7d79", "Other assets": "#8a5a3c" },
   };
   /** The asset-class group of a row's asset class (equity, debt, short-term investment vehicle, ...). */
   function assetGroup(key) {
@@ -73,7 +72,7 @@
     for (const ch of String(key)) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
     return PALETTE[hsh % PALETTE.length];
   }
-  const TM = { unknown: "#b8aea3", unresolved: "#dcd5ca", paper: "#f6f2ec", ink: "#1b1a19", ink2: "#4a4744", muted: "#7d7873" };
+  const TM = { unknown: "#b7bcc3", unresolved: "#dfe2e6", paper: "#ffffff", ink: "#15171a", ink2: "#3a3f46", muted: "#5b616b" };
   const TM_DIMS = [
     { id: "sector", label: "Sector", short: "Sector", all: "All sectors" },
     { id: "region", label: "Region", short: "Region", all: "All regions" },
@@ -206,11 +205,18 @@
   }
 
   const LICENCE_URL = { "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/" };
-  const licence = (text) => (LICENCE_URL[text] ? ext(LICENCE_URL[text], text) : text ? linkify(text) : "–");
+  /** A licence name, linked: "CC BY 4.0 (https://…)" becomes the name linked to its URL. */
+  function licence(text) {
+    if (!text) return "–";
+    if (LICENCE_URL[text]) return ext(LICENCE_URL[text], text);
+    const m = /^(.*?)\s*\((https?:\/\/[^)\s]+)\)\s*$/.exec(text);
+    if (m && m[1] && safeUrl(m[2])) return ext(m[2], m[1]);
+    return linkify(text);
+  }
   const titleCase = (id) => String(id).replace(/[_-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   const sourceLabel = (id) => SOURCE_LABEL[id] || (id ? titleCase(id) : "unknown");
   const sourceName = (id) => (state.sources[id] && state.sources[id].name) || sourceLabel(id);
-  const badge = (id, main) => h("span", { class: main ? "badge badge-main" : "badge", title: sourceName(id) }, sourceLabel(id));
+  const badge = (id) => h("span", { class: "src", title: sourceName(id) }, sourceLabel(id));
   const fundUrl = (id) => `${API}/funds/${encodeURIComponent(id)}.json`;
   const matchedVia = (v) => core.matchedVia(v, sourceLabel);
 
@@ -232,6 +238,8 @@
       state.meta = meta;
       for (const src of meta.sources || []) state.sources[src.id] = src;
       view.replaceChildren(renderRelease(meta));
+      const scope = $("#search-scope");
+      if (scope && meta.n_funds) scope.textContent = `${fmtInt(meta.n_funds)} funds from ${fmtInt((meta.sources || []).length)} sources. `;
       if (cov) cov.replaceChildren(renderCoverage(meta));
     } catch (e) {
       const fail = () => h("p", { class: "notice" }, "The release information could not be loaded. The releases are listed on ",
@@ -241,62 +249,41 @@
     }
   }
 
+  /** The release in two sentences and its links: no tiles, the numbers sit in the text. */
   function renderRelease(m) {
     const tag = m.release_tag || "latest";
     const sources = m.sources || [];
     return h("div", {},
-      h("div", { class: "release-head" },
-        h("div", {},
-          h("h3", {}, "Release ", h("em", {}, tag)),
-          h("p", {}, `Built ${fmtDate(m.built_at)}. Holdings dates differ by source and fund; each fund shows its own.`)),
-        h("p", { class: "btn-links" },
-          h("a", { class: "btn", href: m.release_url, rel: "noopener" }, "View the release"),
-          h("a", { class: "btn btn-ghost", href: m.full_data_url, rel: "noopener" }, "Download the full Parquet"))),
-      h("div", { class: "stats" },
-        stat(fmtInt(m.n_funds), "funds looked through"),
-        stat(fmtInt(m.n_isins), "fund ISINs recognised"),
-        stat(fmtInt(sources.length), "sources")),
-      h("h3", { class: "sources-title" }, "Sources in this release"),
-      h("div", { class: "cards" }, sources.map(sourceCard)));
+      h("p", { class: "release-line" }, `Release ${tag}, built ${fmtDate(m.built_at)}, looks through `,
+        h("b", {}, `${fmtInt(m.n_funds)} funds`), ` and recognises ${fmtInt(m.n_isins)} fund ISINs, from ${fmtInt(sources.length)} sources (`,
+        h("a", { href: "#coverage" }, "listed under Coverage"), "). Holdings dates differ by source and fund; each fund shows its own."),
+      h("p", { class: "release-links" },
+        safeUrl(m.release_url) ? ext(m.release_url, `Release ${tag} on GitHub`) : null,
+        safeUrl(m.full_data_url) ? ext(m.full_data_url, "Download the full Parquet file") : null));
   }
 
-  const stat = (value, label) => h("div", { class: "card" }, h("p", { class: "stat" }, value, h("span", {}, label)));
-
-  function sourceCard(src) {
-    return h("article", { class: "card" },
-      h("h3", {}, safeUrl(src.url) ? ext(src.url, src.name || sourceLabel(src.id)) : src.name || sourceLabel(src.id)),
-      h("dl", { class: "kv" },
-        h("dt", {}, "Licence"), h("dd", {}, licence(src.licence)),
-        h("dt", {}, "Credit"), h("dd", {}, src.credit ? linkify(src.credit) : "–"),
-        h("dt", {}, "Holdings as of"), h("dd", {}, fmtRange(src.as_of_min, src.as_of_max)),
-        h("dt", {}, "Funds"), h("dd", {}, `${fmtInt(src.n_funds)}`)),
-      h("p", { class: "tags" }, badge(src.id)));
-  }
-
-  /** Funds per source and as-of ranges, as a table with an inline bar in each row. */
+  /** Funds per source with the dates, licence and credit of each: one table, the long text folded away. */
   function renderCoverage(m) {
     const sources = (m.sources || []).slice().sort((a, b) => (b.n_funds || 0) - (a.n_funds || 0));
-    const max = Math.max(1, ...sources.map((x) => x.n_funds || 0));
     const rows = sources.map((src) => {
-      const w = ((src.n_funds || 0) / max) * 100;
+      const name = src.name || sourceLabel(src.id);
       return h("tr", {},
-        h("th", { scope: "row" }, safeUrl(src.url) ? ext(src.url, sourceLabel(src.id)) : sourceLabel(src.id),
-          h("span", { class: "sub" }, src.name && src.name !== sourceLabel(src.id) ? src.name : null)),
+        h("th", { scope: "row" }, safeUrl(src.url) ? ext(src.url, name) : name),
         h("td", { class: "num" }, fmtInt(src.n_funds)),
-        h("td", { class: "cov-bar", "aria-hidden": "true" },
-          s("svg", { viewBox: "0 0 100 6", preserveAspectRatio: "none", focusable: "false" },
-            s("rect", { x: 0, y: 0, width: 100, height: 6, fill: C.paper2 }),
-            s("rect", { x: 0, y: 0, width: w.toFixed(2), height: 6, fill: C.wine }))),
-        h("td", { class: "dim" }, fmtRange(src.as_of_min, src.as_of_max)));
+        h("td", { class: "dim col-dates" }, fmtRange(src.as_of_min, src.as_of_max)),
+        h("td", { class: "dim lic" }, licence(src.licence)),
+        h("td", { class: "dim" }, src.credit
+          ? h("details", {}, h("summary", {}, "Credit"), h("p", {}, linkify(src.credit)), h("p", { class: "lic-inline" }, "Licence: ", licence(src.licence)))
+          : null));
     });
     return h("div", {},
-      h("div", { class: "table-wrap cov-wrap" },
+      h("div", { class: "table-wrap" },
         h("table", { class: "cov" },
-          h("caption", { class: "sr-only" }, `Funds per source and as-of dates in release ${m.release_tag || ""}`),
+          h("caption", { class: "sr-only" }, `Funds per source, holdings dates, licence and credit in release ${m.release_tag || ""}`),
           h("thead", {}, h("tr", {},
             h("th", { scope: "col" }, "Source"), h("th", { scope: "col", class: "num" }, "Funds"),
-            h("th", { scope: "col", class: "cov-bar" }, h("span", { class: "sr-only" }, "Share")),
-            h("th", { scope: "col" }, "Holdings as of"))),
+            h("th", { scope: "col", class: "col-dates" }, "Holdings as of"), h("th", { scope: "col", class: "lic" }, "Licence"),
+            h("th", { scope: "col" }, h("span", { class: "sr-only" }, "Credit the source asks for")))),
           h("tbody", {}, rows))),
       h("p", { class: "table-foot" },
         h("span", {}, `${fmtInt(m.n_funds)} funds in all, built ${fmtDate(m.built_at)}. A fund counts once for each source its rows come from; OpenFIGI supplies names, security types and ticker matches, not holdings.`)));
@@ -359,8 +346,8 @@
       });
       for (const [isin, id] of Object.entries(aliases)) if (byId[id]) byId[id].keys.add(isin);
       state.index = { entries, byId, aliases };
-      const nSources = new Set(entries.map((e) => e.source)).size;
-      setStatus(`${fmtInt(entries.length)} funds from ${nSources} sources. Use the arrow keys to pick a match.`);
+      // The count is already in the line under the search; the status stays empty unless something fails.
+      setStatus("");
       return state.index;
     }).catch((err) => {
       state.indexPromise = null;
@@ -473,16 +460,13 @@
     }
     results.forEach((r, i) => {
       const e = r.e;
-      const ids = [e.ticker, e.isin || e.id, e.issuer].filter(Boolean).join(" · ");
+      const ids = [e.ticker, e.isin || e.id, e.issuer].filter(Boolean).join(", ");
       const li = h("li", { role: "option", id: `opt-${i}`, "aria-selected": i === active ? "true" : "false" },
         h("div", { class: "opt-main" }, h("span", { class: "opt-name" }, highlight(e.name, q)),
-          h("span", { class: "opt-badges" },
-            e.status === "local_only"
-              ? h("span", { class: "badge badge-local", title: "Holdings available when you run openbasket yourself" }, "run locally")
-              : null,
-            badge(e.source))),
-        h("div", { class: "opt-meta" }, ids, r.via ? ` · share class ${r.via}` : null,
-          e.as_of ? ` · as of ${e.as_of}` : null));
+          h("span", { class: "opt-src", title: sourceName(e.source) },
+            e.status === "local_only" ? "Run locally" : sourceLabel(e.source))),
+        h("div", { class: "opt-meta" }, ids, r.via ? `, share class ${r.via}` : null,
+          e.as_of ? `, as of ${e.as_of}` : null));
       li.addEventListener("mousedown", (ev) => ev.preventDefault());
       li.addEventListener("click", () => choose(i));
       list.append(li);
@@ -595,6 +579,7 @@
 
   function show(...nodes) {
     section.hidden = false;
+    body.classList.add("has-fund");
     view.replaceChildren(...nodes.flat(Infinity).filter(Boolean));
   }
 
@@ -617,13 +602,18 @@
     state.shownId = requested;
     state.redrawTable = null;
     section.hidden = false;
-    if (opts.scroll !== false) section.scrollIntoView({ behavior: "smooth", block: "start" });
+    body.classList.add("has-fund");
+    // The fund opens just under the search; scroll only when it starts below the first half of the window.
+    if (opts.scroll !== false) {
+      const top = section.getBoundingClientRect().top;
+      if (top < 0 || top > innerHeight * 0.55) section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 
     if (!ISIN_RE.test(requested) && !SERIES_RE.test(requested)) return renderInvalid(requested, "is not an ISIN or an SEC series ID");
     if (ISIN_RE.test(requested) && !isValidIsin(requested)) return renderInvalid(requested, "has a wrong check digit, so it is not a valid ISIN");
 
-    show(h("div", { class: "state" }, h("p", { class: "eyebrow" }, "Looking through"), h("h2", {}, requested),
-      h("p", {}, "Loading holdings…")));
+    show(h("div", { class: "state" }, h("h2", {}, requested),
+      h("p", {}, "Loading the holdings…")));
     announce(`Loading ${requested}`);
     // The index tells which holdings are funds with their own look-through; load it alongside.
     const indexReady = loadIndex().catch(() => null);
@@ -652,15 +642,17 @@
   }
 
   function renderInvalid(id, why) {
+    fieldHome();
     document.title = "openbasket";
-    show(h("div", { class: "state" }, h("p", { class: "eyebrow" }, "Not an identifier"), h("h2", {}, id),
+    show(h("div", { class: "state" }, h("h2", {}, `${id} is not an identifier`),
       h("p", {}, `“${id}” ${why}. Search by fund name or ticker instead, or check the ISIN: twelve characters, two letters, nine letters or digits and a check digit.`)));
     announce(`${id} ${why}.`);
   }
 
   function renderNotCovered(id, opts) {
-    document.title = `${id} not covered · openbasket`;
-    show(h("div", { class: "state" }, h("p", { class: "eyebrow" }, "Not covered"), h("h2", {}, id),
+    fieldHome();
+    document.title = `${id} not covered, openbasket`;
+    show(h("div", { class: "state" }, h("h2", {}, `${id} is not covered`),
       h("p", {}, "This build has no fund file for this identifier. It may be a single stock or bond (which is its own constituent), a fund that none of the sources covers yet, or a share class whose ISIN no source reports."),
       h("p", {}, "The sources used are listed under ", h("a", { href: "#coverage" }, "Coverage"), "; what is and is not covered is described in the ",
         h("a", { href: `${DOCS}sources/` }, "sources documentation"), ".")));
@@ -670,9 +662,9 @@
 
   function renderError(id, err) {
     document.title = "openbasket";
-    const retry = h("button", { class: "btn btn-sm", type: "button" }, "Try again");
+    const retry = h("button", { class: "btn btn-ghost btn-sm", type: "button" }, "Try again");
     retry.addEventListener("click", () => openFund(id, { push: false, focus: true }));
-    show(h("div", { class: "state" }, h("p", { class: "eyebrow" }, "Something went wrong"), h("h2", {}, id),
+    show(h("div", { class: "state" }, h("h2", {}, `${id} could not be loaded`),
       h("p", {}, `The fund file could not be loaded (${err && err.message ? err.message : "network error"}).`), retry));
     announce(`The fund file for ${id} could not be loaded.`);
   }
@@ -697,7 +689,7 @@
     const issuerTitle = f.source === "nport" ? "Registrant named in the fund's SEC Form N-PORT filing" : null;
     const local = f.status === "local_only";
     return h("div", { class: "fund-head" },
-      h("p", { class: "eyebrow" }, `${local ? "Fund" : "Fund look-through"}${f.issuer ? ` · ${f.issuer}` : ""}`),
+      h("p", { class: "crumbs" }, h("a", { href: "./" }, "Funds"), f.issuer ? ` / ${f.issuer}` : null),
       h("h2", {}, f.name || label),
       h("ul", { class: "ids" },
         h("li", {}, h("b", {}, "ISIN"), f.isin ? h("code", {}, f.isin) : "not known"),
@@ -712,20 +704,18 @@
       statusLine(f.status));
   }
 
-  /** A status chip with its meaning in plain words (data-api.md, Status). */
+  /** The status in words, with its meaning in plain words (data-api.md, Status). */
   function statusLine(status) {
     if (!status) return null;
     const [label, why] = STATUS[status] || [titleCase(status), "A status this page does not know; see the Data API documentation."];
-    return h("p", { class: "status-line" },
-      h("span", { class: `status status-${String(status).replace(/[^a-z0-9_]/gi, "")}` }, h("span", { class: "sr-only" }, "Status: "), label),
-      h("span", { class: "status-why" }, why));
+    return h("p", { class: "status-line" }, h("b", {}, `Status: ${label}.`), " ", why);
   }
 
   /** A fund whose holdings come only from a local_only source: identity, the issuer, and how to run it yourself. */
   function renderLocalOnly(f, requested) {
     const issuer = f.issuer || sourceName(f.source);
     const src = state.sources[f.source] || {};
-    document.title = `${f.name} (${f.ticker || f.isin || f.id}) · openbasket`;
+    document.title = `${f.name} (${f.ticker || f.isin || f.id}), openbasket`;
     const id = f.isin || f.id;
     const commands = [
       `git clone ${REPO} && cd openbasket`,
@@ -736,18 +726,16 @@
     const copyBtn = h("button", { class: "copy", type: "button", "aria-label": "Copy the commands" }, "Copy");
     copyBtn.addEventListener("click", () => copy(commands, copyBtn));
     const panel = h("aside", { class: "source-panel", "aria-label": "Where this fund is listed" },
-      h("p", { class: "label" }, "Listed by"),
-      h("p", { class: "source-name" }, safeUrl(f.source_url) ? ext(f.source_url, issuer) : issuer),
+      h("p", { class: "source-name" }, "Listed by ", safeUrl(f.source_url) ? ext(f.source_url, issuer) : issuer),
       f.credit ? h("p", { class: "credit" }, linkify(f.credit)) : null,
       h("dl", { class: "kv" },
         h("dt", {}, "Listed on"), h("dd", {}, fmtDate(f.as_of)),
         h("dt", {}, "Matched via"), h("dd", {}, matchedVia(f.matched_via)),
         src.licence ? [h("dt", {}, "Terms"), h("dd", {}, licence(src.licence))] : null),
       h("p", { class: "links" },
-        safeUrl(f.source_url) ? ext(f.source_url, `See the fund at ${issuer} ↗`) : null));
+        safeUrl(f.source_url) ? ext(f.source_url, `This fund on the ${issuer} website`) : null));
     const local = h("section", { class: "local-panel", "aria-labelledby": "local-title" },
-      h("p", { class: "eyebrow" }, "Run it yourself"),
-      h("h3", { id: "local-title" }, "The holdings stay ", h("em", {}, "on your computer")),
+      h("h3", { id: "local-title" }, "Running openbasket on your computer"),
       h("p", { class: "local-lede" },
         `Holdings for this fund come from ${issuer}, whose terms do not allow us to republish them. `,
         "Clone openbasket and run it yourself to see the full breakdown."),
@@ -785,7 +773,7 @@
         const big = r.w > 60 && r.h > fs * 2.6;
         const dark = r.item.label === UNRESOLVED;
         const fill = dark ? TM.ink2 : tm.textOn(r.item.fill, TM.ink, "#ffffff");
-        const name = big ? fitText(dim.label(r.item.label), r.w - 20, `700 ${fs}px Sora, Inter, system-ui, sans-serif`) : "";
+        const name = big ? fitText(dim.label(r.item.label), r.w - 20, `600 ${fs}px "IBM Plex Sans", system-ui, sans-serif`) : "";
         return s("g", {},
           s("rect", { x: r.x + 1, y: r.y + 1, width: Math.max(r.w - 2, 0), height: Math.max(r.h - 2, 0), fill: r.item.fill }),
           name ? s("text", { x: r.x + 10, y: r.y + 8 + fs, class: "agg-label", fill, style: `font-size:${fs.toFixed(1)}px` }, name) : null,
@@ -804,7 +792,7 @@
     const mapHost = h("div", { class: "agg-map-host" }, aggregateBlocks(b[current.key], current));
     const switches = h("div", { class: "tm-switch", role: "group", "aria-label": "Split by" },
       dims.map((d) => {
-        const btn = h("button", { type: "button", class: "tm-opt-btn", "aria-pressed": d === current ? "true" : "false" }, d.title.replace(/^By /, ""));
+        const btn = h("button", { type: "button", class: "tm-opt-btn", "aria-pressed": d === current ? "true" : "false" }, d.title.replace(/^By (\w)/, (m, c) => c.toUpperCase()));
         btn.addEventListener("click", () => {
           current = d;
           mapHost.replaceChildren(aggregateBlocks(b[d.key], d));
@@ -815,8 +803,7 @@
     const tables = dims.map((d) => altTable(`${d.title.toLowerCase()}, whole percent of net assets`,
       [d.title.replace(/^By /, ""), "%"], (b[d.key] || []).map(([label, v]) => ({ cells: [d.label(label), `${v}`], unresolved: label === UNRESOLVED }))));
     return h("section", { class: "dist agg", "aria-labelledby": "agg-title" },
-      h("p", { class: "eyebrow" }, "Shape of the fund"),
-      h("h3", { id: "agg-title" }, "Where the ", h("em", {}, "money"), " is, in broad strokes"),
+      h("h3", { id: "agg-title" }, "Holdings by sector, region, country and asset class, in whole percent"),
       h("p", { class: "dist-intro" }, b.note || "Computed by openbasket from the issuer's published holdings; holdings not shown.",
         " Whole percent of net assets; small groups are folded into Other.",
         b.updated_at || b.computed_at ? h("span", { class: "agg-updated" }, ` Splits last updated ${fmtDate(String(b.updated_at || b.computed_at).slice(0, 10))}.`) : null),
@@ -825,6 +812,7 @@
   }
 
   function renderFund(f, requested) {
+    fieldShow(f);
     if (f.status === "local_only") return renderLocalOnly(f, requested);
     const rows = rowsOf(f);
     const t = totals(f, rows);
@@ -832,13 +820,12 @@
     const fof = rows.some((r) => r.depth > 0);
     const src = state.sources[f.source] || {};
     const label = f.isin || f.id;
-    document.title = `${f.name} (${f.ticker || label}) · openbasket`;
+    document.title = `${f.name} (${f.ticker || label}), openbasket`;
     const head = fundHead(f, requested);
 
     const age = ageText(f.as_of);
     const rowSources = rowSourceSummary(rows);
     const panel = h("aside", { class: "source-panel", "aria-label": "Source of this fund's holdings" },
-      h("p", { class: "label" }, "Source"),
       h("p", { class: "source-name" }, safeUrl(f.source_url) ? ext(f.source_url, src.name || sourceLabel(f.source)) : src.name || sourceLabel(f.source)),
       f.credit ? h("p", { class: "credit" }, linkify(f.credit)) : null,
       h("dl", { class: "kv" },
@@ -851,21 +838,16 @@
         src.licence ? [h("dt", {}, "Licence"), h("dd", {}, licence(src.licence))] : null),
       f.note ? h("p", { class: "notice notice-warn" }, h("strong", {}, "Note: "), f.note) : null,
       h("p", { class: "links" },
-        safeUrl(f.source_url) ? ext(f.source_url, "Check it at the source ↗") : null,
-        safeUrl(src.url) ? ext(src.url, `${sourceLabel(f.source)} website ↗`) : null),
+        safeUrl(f.source_url) ? ext(f.source_url, "This fund's file at the source") : null,
+        safeUrl(src.url) ? ext(src.url, `The ${sourceLabel(f.source)} website`) : null),
       rowSources.length
-        ? h("ul", { class: "row-sources" }, h("li", { class: "head" }, t.truncated ? "Listed rows by source" : "Rows in this file by source"),
-          rowSources.map((x) => h("li", {}, badge(x.id, x.id === f.source), " ",
+        ? h("div", { class: "row-sources" }, h("h3", {}, t.truncated ? "Listed rows by source" : "Rows in this file by source"),
+          h("ul", {}, rowSources.map((x) => h("li", {}, h("span", { title: sourceName(x.id) }, sourceLabel(x.id)), ": ",
             `${fmtPct(x.weight)}% of net assets in ${fmtInt(x.n)} rows, as of ${x.min === x.max ? x.min : `${x.min} to ${x.max}`}`,
-            x.id !== f.source && state.sources[x.id] ? [" · ", linkify(state.sources[x.id].credit)] : null)))
+            x.id !== f.source && state.sources[x.id] ? [". ", linkify(state.sources[x.id].credit)] : null))))
         : null);
 
-    const chips = h("div", { class: "chips" },
-      chip(`${fmtPct(t.resolved, 2)}%`, "resolved to ISINs"),
-      t.unexpanded ? chip(`${fmtPct(t.unexpanded, 2)}%`, "in funds not looked through") : null,
-      chip(`${fmtPct(t.unresolved, 2)}%`, "unresolved", t.unresolved < 0),
-      chip(f.reported_total_pct != null ? `${fmtPct(f.reported_total_pct, 2)}%` : "–", "reported total"),
-      chip(fmtInt(f.n_constituents), t.truncated ? `distinct ISINs, ${fmtInt(rows.length)} rows listed here` : "distinct ISINs"));
+    const chips = summarySentence(f, rows, t);
 
     const notices = [];
     if (f.status === "stand_in") {
@@ -878,7 +860,7 @@
     if (noHoldings) {
       notices.push(h("p", { class: "notice notice-warn" }, h("strong", {}, "No holdings available. "),
         `${sourceLabel(f.source)} lists this fund, but no holdings could be read from it on ${fmtDate(f.as_of)}, so all of its weight is unresolved. `,
-        safeUrl(f.source_url) ? ext(f.source_url, "See what the source shows ↗") : null));
+        safeUrl(f.source_url) ? ext(f.source_url, "What the source shows for this fund") : null));
     }
     if (t.truncated) {
       notices.push(h("p", { class: "notice notice-warn" }, h("strong", {}, "Shortened list. "),
@@ -894,7 +876,7 @@
     }
 
     const own = f.status === "stand_in" && f.breakdowns && f.breakdowns.own ? renderAggregates({ breakdowns: f.breakdowns.own }) : null;
-    show(h("div", { class: "fund-grid" }, head, panel), chips, notices, own,
+    show(h("div", { class: "fund-grid" }, h("div", {}, head, chips), panel), notices, own,
       noHoldings ? null : renderDistribution(f, rows, t),
       noHoldings ? null : renderTable(f, rows, fof, t));
     announce(noHoldings
@@ -902,8 +884,22 @@
       : `Loaded ${f.name}: ${fmtInt(f.n_constituents)} constituents, ${fmtPct(t.resolved, 2)}% resolved, as of ${fmtDate(f.as_of)}.`);
   }
 
-  function chip(value, label, warn) {
-    return h("div", { class: warn ? "chip chip-warn" : "chip" }, h("p", { class: "stat" }, value, h("span", {}, label)));
+  /** The fund's totals in plain sentences: how much resolves to how many securities, and what is left. */
+  function summarySentence(f, rows, t) {
+    const pc = (v) => `${fmtPct(v, 2)}%`;
+    const n = f.n_constituents;
+    const parts = [
+      `${pc(t.resolved)} of the fund's net assets resolves to `,
+      h("b", {}, n === 1 ? "1 security with an ISIN" : `${fmtInt(n)} securities with an ISIN`),
+      t.truncated ? `; this page lists the largest ${fmtInt(rows.length)} rows.` : ".",
+    ];
+    if (t.unexpanded) parts.push(` ${pc(t.unexpanded)} is held in funds that could not be looked through.`);
+    if (f.reported_total_pct != null && Math.abs(f.reported_total_pct - 100) > 0.005) {
+      parts.push(` The source's lines add up to ${pc(f.reported_total_pct)} of net assets.`);
+    }
+    if (t.unresolved < 0) parts.push(` The positions come to ${pc(-t.unresolved)} more than net assets, shown as negative unresolved weight.`);
+    else if (t.unresolved > 0) parts.push(` The remaining ${pc(t.unresolved)}, which the source does not tie to an ISIN, is shown as unresolved.`);
+    return h("p", { class: "summary" }, parts);
   }
 
   /* ---------- distribution charts ---------- */
@@ -955,14 +951,14 @@
     const bar = e.unresolved
       ? s("rect", { x: x.toFixed(3), y: 1, width: w.toFixed(3), height: 8, fill: C.paper2, stroke: C.muted, "stroke-width": 1,
         "stroke-dasharray": "3 2", "vector-effect": "non-scaling-stroke" })
-      : s("rect", { x: x.toFixed(3), y: 0, width: w.toFixed(3), height: 10, fill: e.other ? C.stone : C.wine });
+      : s("rect", { x: x.toFixed(3), y: 0, width: w.toFixed(3), height: 10, fill: e.other ? C.stone : C.data });
     const svg = s("svg", { class: "bar", viewBox: "0 0 100 10", preserveAspectRatio: "none", focusable: "false" },
       s("rect", { x: 0, y: 4.5, width: 100, height: 1, fill: C.line }),
       bar,
       lo < 0 ? s("rect", { x: (zero - 0.15).toFixed(3), y: 0, width: 0.3, height: 10, fill: C.muted }) : null);
     return h("li", { class: e.unresolved ? "bar-row is-unresolved" : e.other ? "bar-row is-other" : "bar-row" },
       h("span", { class: "bar-label" },
-        h("i", { class: "sw", style: e.unresolved ? null : `background:${e.color || C.wine}` }), e.label),
+        h("i", { class: "sw", style: e.unresolved ? null : `background:${e.color || C.data}` }), e.label),
       h("span", { class: `bar-val${e.value < 0 ? " neg" : ""}` }, `${fmtPct(e.value)}%`),
       svg);
   }
@@ -994,10 +990,10 @@
       srcIds.map((id, i) => [i ? ", " : null,
         id === f.source && safeUrl(f.source_url) ? ext(f.source_url, sourceName(id))
           : safeUrl((state.sources[id] || {}).url) ? ext(state.sources[id].url, sourceName(id)) : sourceName(id)]),
-      ` · as of ${fmtRange(lo, hi)}`,
-      ((f.breakdowns && f.breakdowns.sector_from) || []).map(([id, w]) => [" · Sectors for ", `${fmtPct(w)}%`,
+      `, as of ${fmtRange(lo, hi)}.`,
+      ((f.breakdowns && f.breakdowns.sector_from) || []).map(([id, w]) => [" Sectors for ", `${fmtPct(w)}%`,
         " of net assets, where the source gives none: ",
-        safeUrl((state.sources[id] || {}).url) ? ext(state.sources[id].url, sourceName(id)) : sourceName(id), ", by company ISIN"]));
+        safeUrl((state.sources[id] || {}).url) ? ext(state.sources[id].url, sourceName(id)) : sourceName(id), ", by company ISIN."]));
   }
 
   function renderDistribution(f, rows, t) {
@@ -1030,8 +1026,7 @@
     });
     cards.push(topTenCard(f, rows, t, bd));
     return h("section", { class: "dist", "aria-labelledby": "dist-title" },
-      h("p", { class: "eyebrow" }, "Distribution"),
-      h("h3", { id: "dist-title" }, "Where the ", h("em", {}, "money"), " is"),
+      h("h3", { id: "dist-title" }, "Holdings by sector, country and asset class"),
       h("p", { class: "dist-intro" },
         `Percent of the fund's net assets over ${scope}, as the source reports them and never rescaled. `,
         "Each tile is one holding and its area is its weight; Unresolved, the weight the source does not tie to an ISIN, is always its own grey tile."),
@@ -1139,7 +1134,7 @@
     const dimInfo = () => dims.find((d) => d.id === st.dim) || TM_DIMS[0];
     /** A block's label and size; with short positions in it, its long weight and its net weight. */
     const blockSummary = (b, lbl) => (Math.abs(b.net - b.value) > 0.005
-      ? `${lbl} · ${pct(b.value)} long, ${pct(b.net)} net` : `${lbl} · ${pct(b.value)}`);
+      ? `${lbl}, ${pct(b.value)} long, ${pct(b.net)} net` : `${lbl}, ${pct(b.value)}`);
 
     function rowInfo(r, block) {
       return {
@@ -1199,9 +1194,9 @@
     function setDetail(info) {
       if (!info) return detail.replaceChildren();
       const fundIsin = info.isin && state.index && state.index.aliases[info.isin] && info.isin;
-      detail.replaceChildren(h("span", {}, h("strong", {}, info.title), " · ",
-        info.lines.map(([k, v], i) => [i ? " · " : null, `${k}: ${v}`]),
-        fundIsin ? [" · ", h("a", { href: `?isin=${encodeURIComponent(fundIsin)}`, onclick: (ev) => {
+      detail.replaceChildren(h("span", {}, h("strong", {}, info.title), ". ",
+        info.lines.map(([k, v], i) => [i ? "; " : null, `${k}: ${v}`]),
+        fundIsin ? [". ", h("a", { href: `?isin=${encodeURIComponent(fundIsin)}`, onclick: (ev) => {
           if (ev.metaKey || ev.ctrlKey) return;
           ev.preventDefault();
           openFund(fundIsin, { focus: true });
@@ -1237,14 +1232,14 @@
       if (w < 30 || hgt < fs * 1.45) return;
       const colour = o.colour || tm.textOn(fill, TM.ink, TM.paper);
       const pad = Math.max(5, Math.min(10, fs * 0.45));
-      const first = fitText(lines[0], w - pad * 2, `700 ${fs}px Inter, system-ui, sans-serif`);
+      const first = fitText(lines[0], w - pad * 2, `600 ${fs}px "IBM Plex Sans", system-ui, sans-serif`);
       if (!first) return;
       g.append(s("text", { x: (x + pad).toFixed(1), y: (y + pad * 0.6 + fs).toFixed(1), "font-size": fs.toFixed(1), fill: colour,
         class: "tm-label" }, first));
       if (lines[1] && hgt >= fs * 2.6) {
         const fs2 = Math.max(9, fs * 0.78);
         g.append(s("text", { x: (x + pad).toFixed(1), y: (y + pad * 0.6 + fs + fs2 * 1.2).toFixed(1), "font-size": fs2.toFixed(1),
-          fill: colour, class: "tm-value" }, fitText(lines[1], w - pad * 2, `500 ${fs2}px Inter, system-ui, sans-serif`)));
+          fill: colour, class: "tm-value" }, fitText(lines[1], w - pad * 2, `400 ${fs2}px "IBM Plex Sans", system-ui, sans-serif`)));
       }
     }
 
@@ -1340,15 +1335,15 @@
           if (band) {
             g.append(s("rect", { x: c.x.toFixed(2), y: c.y.toFixed(2), width: c.w.toFixed(2), height: band.toFixed(2), fill: colour, class: "tm-band" }));
             const fs = Math.min(12.5, band * 0.62);
-            const font = `700 ${fs}px Sora, Inter, system-ui, sans-serif`;
+            const font = `600 ${fs}px "IBM Plex Sans", system-ui, sans-serif`;
             // The share always shows; the label gives way first.
             const need = Math.min(textWidth(lbl, font), fs * 7);
-            const tail = [blockSummary(b, ""), ` · ${pct(b.value)}`].find((x) => c.w - 10 - textWidth(x, font) >= need) || ` · ${pct(b.value)}`;
+            const tail = [blockSummary(b, ""), `, ${pct(b.value)}`].find((x) => c.w - 10 - textWidth(x, font) >= need) || `, ${pct(b.value)}`;
             const room = c.w - 10 - textWidth(tail, font);
             const head = room > fs * 2 ? fitText(lbl, room, font) : "";
             g.append(s("text", { x: (c.x + 5).toFixed(1), y: (c.y + band * 0.5 + fs * 0.36).toFixed(1), "font-size": fs.toFixed(1),
               fill: tm.textOn(colour, TM.ink, TM.paper), class: "tm-block-label" },
-              head ? `${head}${tail}` : fitText(tail.replace(/^ · /, ""), c.w - 10, font)));
+              head ? `${head}${tail}` : fitText(tail.replace(/^, /, ""), c.w - 10, font)));
           }
           drawTiles(g, b, colour, c.x, c.y + band, c.w, c.h - band, false);
           g.append(s("rect", { x: c.x.toFixed(2), y: c.y.toFixed(2), width: c.w.toFixed(2), height: c.h.toFixed(2), class: "tm-outline" }));
@@ -1415,7 +1410,7 @@
           h("p", { class: "tm-side-note" }, `Negative weights have no area, so they are listed here and not drawn: ${pct(total)} together${zoomBlock ? " in this block" : ""}.`),
           h("ol", { class: "tm-negs" },
             top.map((x) => h("li", {}, h("span", { class: "tm-neg-name" }, x.row.name || x.row.isin,
-              h("span", { class: "sub" }, [x.row.isin, x.row.depth > 0 && x.row.via ? `via ${x.row.via}` : null, sourceLabel(x.row.source)].filter(Boolean).join(" · "))),
+              h("span", { class: "sub" }, [x.row.isin, x.row.depth > 0 && x.row.via ? `via ${x.row.via}` : null, sourceLabel(x.row.source)].filter(Boolean).join(", "))),
             h("span", { class: "tm-neg-val neg" }, pct(x.row.weight)))),
             unlisted.map((x) => h("li", {}, h("span", { class: "tm-neg-name" }, `Rows not listed here, ${blockLabel(st.dim, x.key)}`,
               h("span", { class: "sub" }, "net, in the full data")), h("span", { class: "tm-neg-val neg" }, pct(x.value))))),
@@ -1478,8 +1473,8 @@
       h("div", { class: "tm-head" },
         h("div", {},
           h("figcaption", { id: `${uid}-cap`, class: "tm-cap" }, "Holdings as tiles"),
-          h("p", { class: "tm-total" }, "Total: ", h("strong", {}, `${fmtPct(t.resolved, 2)}%`), " of net assets resolved",
-            Number.isFinite(t.unresolved) ? ` · ${fmtPct(t.unresolved, 2)}% unresolved` : null)),
+          h("p", { class: "tm-total" }, h("strong", {}, `${fmtPct(t.resolved, 2)}%`), " of net assets resolved",
+            Number.isFinite(t.unresolved) ? `, ${fmtPct(t.unresolved, 2)}% unresolved` : null)),
         radios),
       crumbs,
       h("div", { class: "tm-body" }, map, side),
@@ -1521,11 +1516,11 @@
   }
 
   function topTenCard(f, rows, t, bd) {
-    const tops = topHoldings(rows).map((x) => ({ ...x, color: C.wine }));
+    const tops = topHoldings(rows).map((x) => ({ ...x, color: C.data }));
     const top10 = bd.top10_pct != null ? Number(bd.top10_pct) : sum(tops.map((x) => x.value));
     const others = t.inRows - top10;
     const summary = [
-      { label: "Ten largest together", value: top10, color: C.wine },
+      { label: "Ten largest together", value: top10, color: C.data },
       { label: "All other holdings", value: others, color: C.stone, other: true },
       { label: UNRESOLVED, value: t.unresolved, unresolved: true },
     ];
@@ -1618,7 +1613,7 @@
       ft = setTimeout(() => announce(count.textContent), 500);
     });
 
-    const csv = h("button", { class: "btn btn-sm", type: "button" }, "Download CSV");
+    const csv = h("button", { class: "btn btn-ghost btn-sm", type: "button" }, "Download CSV");
     csv.addEventListener("click", () => downloadCsv(f, rows, tot));
     const src = state.sources[f.source] || {};
 
@@ -1627,7 +1622,7 @@
         isin: h("td", { class: "isin col-isin" }, "—"),
         name: h("td", { class: "name" }, name, h("span", { class: "why" }, why)),
         weight: h("td", { class: `num${weight < 0 ? " neg" : ""}` }, fmtPct(weight)),
-        source: h("td", {}, badge(srcId, true)),
+        source: h("td", { class: "src" }, badge(srcId)),
         as_of: h("td", { class: "col-opt dim" }, asOf || ""),
       };
       return h("tr", { class: cls }, cols.map((c) => cells[c.key] || h("td", { class: c.opt ? "col-opt" : null }, "")));
@@ -1653,13 +1648,13 @@
       h("div", { class: "toolbar" }, filter,
         h("div", { class: "actions" }, csv,
           h("a", { class: "btn btn-ghost btn-sm", href: fundUrl(f.id), type: "application/json" }, "JSON"),
-          safeUrl(f.source_url) ? h("a", { class: "btn btn-ghost btn-sm", href: f.source_url, rel: "noopener" }, "Source ↗") : null)),
+          safeUrl(f.source_url) ? h("a", { class: "btn btn-ghost btn-sm", href: f.source_url, rel: "noopener" }, "Source file") : null)),
       h("p", { class: "table-caption" }, captionText),
       h("div", { class: "table-wrap" }, table),
       h("div", { class: "table-foot" }, count, more),
       h("p", { class: "table-foot" },
         h("span", {}, "Data: ", safeUrl(f.source_url) ? ext(f.source_url, src.name || sourceLabel(f.source)) : src.name || sourceLabel(f.source),
-          f.credit ? [" · ", linkify(f.credit)] : null, ` · as of ${f.as_of || "unknown"}. openbasket only gathers this data; check the source before relying on it.`)));
+          f.credit ? [". ", linkify(f.credit)] : null, `. As of ${f.as_of || "unknown"}. openbasket only gathers this data; check the source before relying on it.`)));
   }
 
   function rowEl(r, cols, f) {
@@ -1671,7 +1666,7 @@
         : h("code", {}, r.isin)
       : "—";
     // On phones the optional columns are hidden, so the ISIN, as-of date and route go under the name.
-    const sub = [r.isin || "no ISIN", r.as_of ? `as of ${r.as_of}` : null, r.depth > 0 && r.via ? `via ${r.via}` : null].filter(Boolean).join(" · ");
+    const sub = [r.isin || "no ISIN", r.as_of ? `as of ${r.as_of}` : null, r.depth > 0 && r.via ? `via ${r.via}` : null].filter(Boolean).join(", ");
     const cells = {
       isin: h("td", { class: "isin col-isin" }, isinCell),
       name: h("td", { class: "name" }, r.name, h("span", { class: "sub" }, sub)),
@@ -1679,7 +1674,7 @@
       asset: h("td", { class: "col-opt dim" }, r.asset),
       country: h("td", { class: "col-opt dim", title: countryName(r.country) !== r.country ? countryName(r.country) : null }, r.country),
       sector: h("td", { class: "col-opt dim" }, r.sector),
-      source: h("td", {}, badge(r.source, r.source === f.source)),
+      source: h("td", { class: "src" }, badge(r.source)),
       as_of: h("td", { class: "col-opt dim" }, r.as_of || ""),
       via: h("td", { class: "col-opt dim" }, r.depth > 0 ? r.via : "direct"),
     };
@@ -1709,6 +1704,28 @@
     }, 0);
   }
 
+  /* ---------- the field behind the search ---------- */
+
+  /* The home page shows the fund named in <canvas data-fund>; a fund page shows that fund. */
+  const fieldCanvas = $("canvas.field");
+  const field = fieldCanvas && window.OpenbasketField ? window.OpenbasketField.start(fieldCanvas, { alpha: 0.9, centerX: 0.56, centerY: 0.6 }) : null;
+  let homeWeights = null;
+  function fieldShow(f) {
+    if (!field) return;
+    const ws = window.OpenbasketField.weightsOf(f);
+    if (ws.length >= 3) field.setWeights(ws);
+    else fieldHome();
+  }
+  function fieldHome() {
+    if (!field || !fieldCanvas.dataset.fund) return;
+    if (homeWeights) return field.setWeights(homeWeights);
+    const token = state.token;
+    getJSON(fundUrl(fieldCanvas.dataset.fund)).then((f) => {
+      homeWeights = window.OpenbasketField.weightsOf(f);
+      if (token === state.token && homeWeights.length) field.setWeights(homeWeights);
+    }).catch(() => {});
+  }
+
   /* ---------- start ---------- */
 
   function start() {
@@ -1725,7 +1742,9 @@
         state.shownId = null;
         state.token++;
         section.hidden = true;
-        document.title = "openbasket — what an ETF or fund holds, by ISIN, from public sources";
+        body.classList.remove("has-fund");
+        document.title = "openbasket: fund holdings from public filings";
+        fieldHome();
       }
     };
     // Back and forward between funds. A click on an in-page link (#api, #top) also fires popstate;

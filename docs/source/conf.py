@@ -35,8 +35,7 @@ html_static_path = ["_static"]
 templates_path = ["_templates"]
 html_favicon = "_static/favicon.svg"
 html_css_files = [
-    "https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Instrument+Serif:ital@0;1"
-    "&family=Inter:wght@400;500;600&display=swap",
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;600&display=swap",
     "openbasket.css",
 ]
 html_js_files = ["light.js"]
@@ -46,12 +45,12 @@ pygments_style = "friendly"
 pygments_dark_style = "friendly"
 
 _tokens = {
-    "paper": "#f6f2ec",
-    "paper-2": "#ede7de",
-    "ink": "#1b1a19",
-    "ink-2": "#4a4744",
-    "muted": "#7d7873",
-    "line": "#d9d2c7",
+    "paper": "#ffffff",
+    "paper-2": "#f4f5f6",
+    "ink": "#15171a",
+    "ink-2": "#3a3f46",
+    "muted": "#5b616b",
+    "line": "#e2e4e8",
     "wine": "#9c3848",
     "wine-2": "#7e2c3a",
 }
@@ -65,18 +64,18 @@ _colors = {
     "color-foreground-border": _tokens["line"],
     "color-background-primary": _tokens["paper"],
     "color-background-secondary": _tokens["paper-2"],
-    "color-background-hover": "#e4ddd2",
-    "color-background-hover--transparent": "#e4ddd200",
+    "color-background-hover": "#eceef1",
+    "color-background-hover--transparent": "#eceef100",
     "color-background-border": _tokens["line"],
     "color-background-item": _tokens["line"],
     "color-announcement-background": _tokens["ink"],
     "color-announcement-text": _tokens["paper"],
-    "color-highlight-on-target": "#f3e3e1",
+    "color-highlight-on-target": "#e6edf2",
     "color-inline-code-background": _tokens["paper-2"],
     "color-sidebar-background": _tokens["paper-2"],
     "color-sidebar-background-border": _tokens["line"],
     "color-sidebar-link-text--top-level": _tokens["ink"],
-    "color-sidebar-item-background--hover": "#e4ddd2",
+    "color-sidebar-item-background--hover": "#eceef1",
     "color-sidebar-search-background": _tokens["paper"],
     "color-sidebar-search-border": _tokens["line"],
     "color-link": _tokens["wine"],
@@ -90,9 +89,9 @@ _colors = {
     "color-admonition-background": _tokens["paper-2"],
 }
 _fonts = {
-    "font-stack": '"Inter", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif',
-    "font-stack--headings": '"Sora", "Inter", system-ui, sans-serif',
-    "font-stack--monospace": 'ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace',
+    "font-stack": '"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif',
+    "font-stack--headings": '"IBM Plex Sans", system-ui, sans-serif',
+    "font-stack--monospace": '"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace',
 }
 
 html_theme_options = {
@@ -104,7 +103,7 @@ html_theme_options = {
         f'<a href="{SITE_URL}">openbasket</a> is a fund look-through tool: the site shows holdings from sources '
         "that allow republication, and you run it yourself for the rest. Not investment advice and not affiliated "
         "with any issuer. "
-        f'<a href="{SITE_URL}">Search funds &rarr;</a>'
+        f'<a href="{SITE_URL}">Search funds</a>'
     ),
     "footer_icons": [
         {

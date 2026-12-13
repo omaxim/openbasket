@@ -657,7 +657,7 @@ def test_treemap_text_colour_and_fit():
 
 @needs_node
 def test_page_scripts_parse():
-    for name in ("core.js", "treemap.js", "app.js"):
+    for name in ("core.js", "treemap.js", "field.js", "app.js"):
         subprocess.run([NODE, "--check", str(SITE / "assets" / name)], check=True, timeout=30)
 
 

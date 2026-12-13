@@ -295,7 +295,6 @@ tfoot td .why { display: block; font-weight: 400; color: var(--ink-2); }
 .cov thead th { padding: .5rem .75rem; }
 .cov td { vertical-align: top; padding-top: .55rem; padding-bottom: .55rem; }
 .cov .lic { max-width: 22ch; }
-.cov .lic-inline { display: none; }
 .cov details summary { cursor: pointer; color: var(--wine); white-space: nowrap; }
 .cov details[open] summary { margin-bottom: .3rem; }
 .cov details p { margin: 0 0 .3rem; color: var(--ink-2); max-width: 46ch; white-space: normal; overflow-wrap: anywhere; }
@@ -349,15 +348,14 @@ details.holdings-block > summary:focus-visible { outline: 2px solid var(--wine);
   .nav .nav-search, .nav .nav-wide { display: none; }
   .brand { flex-direction: column; gap: .1rem; }
   .section { padding: 40px 5vw; }
-  .hero { padding-top: 32px; padding-bottom: 48px; }
+  .hero { padding-top: 32px; padding-bottom: 112px; }
   .search-label { font-size: 19px; }
   .search-box { flex-direction: column; }
   .search-box .btn { width: 100%; }
   .field { height: calc(100% + 80px); }
   .has-fund .field { height: calc(100% + 40px); }
   .tm-hint { margin-left: 0; flex-basis: 100%; }
-  .cov .lic { display: none; }
-  .cov .lic-inline { display: block; }
+  .cov .lic, .cov .col-credit { display: none; }
   .col-opt, .col-isin { display: none; }
   td .sub { display: block; font: 400 13px/1.4 var(--mono); color: var(--ink-2); margin-top: .1rem; }
   td, th button { padding-left: .5rem; padding-right: .5rem; }

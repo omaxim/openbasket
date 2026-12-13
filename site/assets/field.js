@@ -151,7 +151,7 @@
       const scale = Math.min(w * 0.95, h * 2.3), fov = 2.6;
       // On a phone the text fills the width, so the field sits lower and lighter.
       const narrow = w < 600;
-      const cx0 = w * (narrow ? 0.5 : opts.centerX || 0.5), cy0 = h * (narrow ? 0.8 : opts.centerY || 0.62);
+      const cx0 = w * (narrow ? 0.5 : opts.centerX || 0.5), cy0 = h * (narrow ? 0.86 : opts.centerY || 0.62);
       const alpha = (opts.alpha || 1) * (narrow ? 0.7 : 1) * shown;
       ctx.clearRect(0, 0, w, h);
       for (const b of buckets) b.length = 0;

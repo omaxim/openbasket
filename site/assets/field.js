@@ -141,11 +141,8 @@
       pitch += (basePitch + pitchT - pitch) * 0.05;
       const cy = Math.cos(yaw), sy0 = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
       push += ((!still && now - lastMove < 1800 ? 1 : 0) - push) * 0.06;
-      if (mx > -9000) {
-        if (sx < -9000) { sx = mx; sy = my; }
-        sx += (mx - sx) * 0.12;
-        sy += (my - sy) * 0.12;
-      }
+      // The hole sits exactly under the pointer (it used to ease after it and trail behind).
+      if (mx > -9000) { sx = mx; sy = my; }
       const R = Math.max(110, Math.min(w, h) * 0.34);
       const lens = R * 0.22 * push;
       const scale = Math.min(w * 0.95, h * 2.3), fov = 2.6;
@@ -201,7 +198,14 @@
     };
 
     const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
-    const onMove = (e) => {
+    let cx = null, cy = 0; // last pointer position in the viewport
+  const onScroll = () => {
+    if (cx === null || mx < -9000) return;
+    const r = canvas.getBoundingClientRect();
+    mx = cx - r.left; my = cy - r.top; // page scrolled under a still mouse: keep the hole under it
+  };
+  const onMove = (e) => {
+    cx = e.clientX; cy = e.clientY;
       const r = canvas.getBoundingClientRect();
       if (!r.width || !r.height) return;
       mx = e.clientX - r.left;
@@ -218,6 +222,7 @@
     calm.addEventListener("change", kick);
     document.addEventListener("visibilitychange", kick);
     addEventListener("pointermove", onMove, { passive: true });
+  addEventListener("scroll", onScroll, { passive: true });
     size();
 
     return {
@@ -232,7 +237,7 @@
         if (io) io.disconnect();
         calm.removeEventListener("change", kick);
         document.removeEventListener("visibilitychange", kick);
-        removeEventListener("pointermove", onMove);
+        removeEventListener("pointermove", onMove); removeEventListener("scroll", onScroll);
       },
     };
   }
